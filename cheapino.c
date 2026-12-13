@@ -3,7 +3,7 @@
 
 uint32_t flash_led(uint32_t next_trigger_time, void *cb_arg) {
     static uint32_t _hue_countdown = 50;
-    rgblight_sethsv(_hue_countdown * 5, 230, 70);
+    rgblight_sethsv_noeeprom(_hue_countdown * 5, 230, 70);
     _hue_countdown--;
     if (_hue_countdown == 0) {
         rgblight_setrgb(0, 0, 0);
