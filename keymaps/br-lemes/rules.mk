@@ -1,2 +1,2 @@
 CAPS_WORD_ENABLE = no
-SRC += layer_lock.c
+LAYER_LOCK_ENABLE = yes
