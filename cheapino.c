@@ -19,8 +19,9 @@ uint32_t flash_led(uint32_t next_trigger_time, void *cb_arg) {
     rgblight_sethsv_noeeprom(_hue_countdown * 5, 230, 70);
     _hue_countdown--;
     if (_hue_countdown == 0) {
-        // Finished, turn off the LED
-        rgblight_setrgb(0, 0, 0);
+        // Finished, reset to user chosen led color
+        rgblight_sethsv_noeeprom(_hue, _saturation, _value);
+        layer_state_set_user(layer_state);
         return 0;
     } else {
         return 50;

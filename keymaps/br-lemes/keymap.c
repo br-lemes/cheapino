@@ -55,7 +55,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	)
 };
 
+static bool caps_lock_active = false;
+
 layer_state_t layer_state_set_user(layer_state_t state) {
+    if (caps_lock_active) {
+        rgblight_setrgb(255, 255, 255);
+        return state;
+    }
     switch (get_highest_layer(state)) {
         case 1: rgblight_setrgb(0, 0, 255); break;
         case 2: rgblight_setrgb(0, 255, 0); break;
@@ -64,6 +70,12 @@ layer_state_t layer_state_set_user(layer_state_t state) {
         default: rgblight_setrgb(0, 0, 0); break;
     }
     return state;
+}
+
+bool led_update_user(led_t led_state) {
+    caps_lock_active = led_state.caps_lock;
+    layer_state_set_user(layer_state);
+    return true;
 }
 
 static bool process_hold(keyrecord_t* record, uint16_t keycode) {
