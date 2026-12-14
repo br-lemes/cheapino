@@ -56,8 +56,12 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 };
 
 static bool caps_lock_active = false;
+static bool startup_animation_finished = false;
 
 layer_state_t layer_state_set_user(layer_state_t state) {
+    if (!startup_animation_finished) {
+        return state;
+    }
     if (caps_lock_active) {
         rgblight_setrgb(255, 255, 255);
         return state;
@@ -76,6 +80,19 @@ bool led_update_user(led_t led_state) {
     caps_lock_active = led_state.caps_lock;
     layer_state_set_user(layer_state);
     return true;
+}
+
+static uint32_t update_led_after_startup(uint32_t trigger_time, void *cb_arg) {
+    startup_animation_finished = true;
+    layer_state_set_user(layer_state);
+    return 0;
+}
+
+void keyboard_post_init_user(void) {
+    if (defer_exec(2550, update_led_after_startup, NULL) == INVALID_DEFERRED_TOKEN) {
+        startup_animation_finished = true;
+        layer_state_set_user(layer_state);
+    }
 }
 
 static bool process_hold(keyrecord_t* record, uint16_t keycode) {
